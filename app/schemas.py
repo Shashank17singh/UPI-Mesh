@@ -60,4 +60,4 @@ class DemoSendRequest(BaseModel):
     amount: float
     pin: str
     ttl: int | None = 5
-    start_device: str | None = "phone-alice"
+    start_device: str | None = "phone-sender"

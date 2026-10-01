@@ -22,12 +22,15 @@ class PaymentInstruction(BaseModel):
         it against a hash held by the bank. Here we just record it for
         realism.
     """
+
     sender_vpa: str
     receiver_vpa: str
     amount: float
     pin_hash: str
     nonce: str
     signed_at: int
+
+
 class MeshPacket(BaseModel):
     """The over-the-wire format. This is what hops from phone to phone via
     Bluetooth.
@@ -40,10 +43,13 @@ class MeshPacket(BaseModel):
     authenticated by hybrid encryption, so any tampering inside the
     encrypted blob is detected on decryption.
     """
+
     packet_id: str
     ttl: int = Field(ge=0)
     created_at: int
     ciphertext: str
+
+
 class DemoSendRequest(BaseModel):
     sender_vpa: str
     receiver_vpa: str

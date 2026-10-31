@@ -3,7 +3,7 @@ Settlement service for executing offline payments.
 Validates business rules, updates ledger balances atomically, and records permanent transaction states.
 """
 import logging
-from datetime import UTC, datetime
+from datetime import datetime, timezone
 from decimal import Decimal
 
 from sqlalchemy.orm import Session
@@ -59,9 +59,9 @@ class SettlementService:
             receiver_vpa=instruction.receiver_vpa,
             amount=amount,
             signed_at=datetime.fromtimestamp(
-                instruction.signed_at / 1000, tz=UTC
+                instruction.signed_at / 1000, tz=timezone.utc
             ),
-            settled_at=datetime.now(UTC),
+            settled_at=datetime.now(timezone.utc),
             bridge_node_id=bridge_node_id,
             hop_count=hop_count,
             status=TransactionStatus.SETTLED,
@@ -98,9 +98,9 @@ class SettlementService:
             receiver_vpa=instruction.receiver_vpa,
             amount=Decimal(str(instruction.amount)),
             signed_at=datetime.fromtimestamp(
-                instruction.signed_at / 1000, tz=UTC
+                instruction.signed_at / 1000, tz=timezone.utc
             ),
-            settled_at=datetime.now(UTC),
+            settled_at=datetime.now(timezone.utc),
             bridge_node_id=bridge_node_id,
             hop_count=hop_count,
             status=TransactionStatus.REJECTED,

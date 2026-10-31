@@ -70,8 +70,7 @@ class BridgeIngestionService:
 
             try:
                 instruction = self.crypto.decrypt(packet.ciphertext)
-            except Exception as e:
-                logging.getLogger(__name__).debug("Bridge ingestion service operation failed", exc_info=True)
+            except Exception as e:  # noqa: BLE001
                 log.warning(
                     "Decryption failed for packet %s...: %s", packet_hash[:12], e
                 )
@@ -92,6 +91,6 @@ class BridgeIngestionService:
                 db, instruction, packet_hash, bridge_node_id, hop_count
             )
             return IngestResult.settled(packet_hash, tx.id)
-        except Exception as e:
+        except Exception:
             log.exception("Ingestion error")
-            return IngestResult.invalid("?", f"internal_error: {e}")
+            return IngestResult.invalid("?", "internal_error")

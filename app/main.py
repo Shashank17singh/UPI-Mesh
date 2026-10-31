@@ -24,8 +24,6 @@ from app.models import Account, Transaction
 from app.schemas import DemoSendRequest, MeshPacket
 from app.settlement_service import SettlementService
 
-_db_dependency = Depends(get_db)
-
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s [%(threadName)s] %(levelname)-5s %(name)s - %(message)s",
@@ -163,14 +161,14 @@ def ingest(
     packet: MeshPacket,
     x_bridge_node_id: str = Header(default="unknown"),
     x_hop_count: int = Header(default=0),
-    db: Session = _db_dependency,
+    db: Session = Depends(get_db),
 ):
     r = bridge.ingest(db, packet, x_bridge_node_id, x_hop_count)
     return r
 
 
 @app.get("/api/accounts")
-def list_accounts(db: Session = _db_dependency):
+def list_accounts(db: Session = Depends(get_db)):
     accounts = db.query(Account).all()
     return [
         {"vpa": a.vpa, "holderName": a.holder_name, "balance": str(a.balance)}
@@ -179,7 +177,7 @@ def list_accounts(db: Session = _db_dependency):
 
 
 @app.get("/api/transactions")
-def list_transactions(db: Session = _db_dependency):
+def list_transactions(db: Session = Depends(get_db)):
     txs = db.query(Transaction).order_by(Transaction.id.desc()).limit(20).all()
     return [
         {

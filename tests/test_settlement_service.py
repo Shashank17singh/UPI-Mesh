@@ -1,4 +1,4 @@
-from datetime import UTC, datetime
+from datetime import datetime, timezone
 from decimal import Decimal
 
 import pytest
@@ -17,7 +17,7 @@ def _instruction(
         amount=amount,
         pin_hash="deadbeef",
         nonce="n-1",
-        signed_at=int(datetime.now(tz=UTC).timestamp() * 1000),
+        signed_at=int(datetime.now(tz=timezone.utc).timestamp() * 1000),
     )
 
 

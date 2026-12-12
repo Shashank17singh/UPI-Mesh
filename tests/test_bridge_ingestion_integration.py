@@ -7,7 +7,7 @@ import pytest
 from app.bridge_ingestion_service import BridgeIngestionService
 from app.crypto_service import HybridCryptoService, ServerKeyHolder
 from app.idempotency_service import IdempotencyService
-from app.models import Account
+from app.models import Account, Transaction, TransactionStatus
 from app.schemas import MeshPacket, PaymentInstruction
 from app.settlement_service import SettlementService
 
@@ -85,6 +85,26 @@ def _balances(db_session):
         db_session.get(Account, "alice@demo").balance,
         db_session.get(Account, "bob@demo").balance,
     )
+
+
+def test_insufficient_funds_reports_rejection_and_keeps_balances(db_session):
+    crypto, bridge = _make_pipeline()
+    packet = _packet_for(crypto, amount=6000.0)
+    starting_balances = _balances(db_session)
+
+    result = bridge.ingest(db_session, packet, "phone-bridge", hop_count=2)
+
+    assert result.outcome == "REJECTED"
+    assert result.reason == "insufficient_funds"
+    transaction = db_session.get(Transaction, result.transaction_id)
+    assert transaction.status == TransactionStatus.REJECTED
+    assert _balances(db_session) == starting_balances
+
+    bridge.idempotency.clear()
+    duplicate = bridge.ingest(db_session, packet, "another-bridge", hop_count=3)
+    assert duplicate.outcome == "DUPLICATE_DROPPED"
+    assert db_session.query(Transaction).count() == 1
+    assert _balances(db_session) == starting_balances
 
 
 @pytest.mark.parametrize(

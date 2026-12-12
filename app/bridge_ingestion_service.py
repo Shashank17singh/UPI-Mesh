@@ -11,6 +11,7 @@ from sqlalchemy.orm import Session
 
 from app.crypto_service import HybridCryptoService
 from app.idempotency_service import IdempotencyService
+from app.models import TransactionStatus
 from app.schemas import MeshPacket
 from app.settlement_service import SettlementService
 
@@ -94,6 +95,8 @@ class BridgeIngestionService:
             tx = self.settlement.settle(
                 db, instruction, packet_hash, bridge_node_id, hop_count
             )
+            if tx.status == TransactionStatus.REJECTED:
+                return IngestResult("REJECTED", packet_hash, "insufficient_funds", tx.id)
             return IngestResult.settled(packet_hash, tx.id)
         except IntegrityError:
             # The ledger already holds this packet or payment nonce, even if the

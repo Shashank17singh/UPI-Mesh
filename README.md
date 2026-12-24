@@ -8,6 +8,12 @@ An offline-first payment backend that settles UPI-style transactions without int
 
 ---
 
+## Verified scope and validation
+
+- **Functional / data scope:** The [FastAPI entry point](app/main.py) exposes **9 `/api/` routes** for key retrieval, simulated payments, mesh state/gossip/flush/reset, bridge ingestion, accounts and transactions, in addition to the dashboard.
+- **Automated validation:** 39 pytest tests passed in the Python 3.12 matrix job; the Python 3.10 and 3.11 test jobs also succeeded ([GitHub Actions run, 2026-12-18](https://github.com/Shashank17singh/UPI-Mesh/actions/runs/50378963099), commit `d1ca91c`). No measured statement or branch coverage percentage was verified.
+- **Measurement limits:** The mesh is simulated, not a live payment rail. No sustained transaction-throughput, real Bluetooth link or production capacity benchmark was found.
+
 ## Overview
 
 UPI Mesh solves the critical last-mile offline connectivity problem in digital payment rails. When users are offline (rural regions, crowded transit, disasters, or connectivity blackouts), transactions are signed, encrypted with RSA-2048 + AES-256-GCM hybrid encryption, and hopped peer-to-peer across adjacent devices over a simulated Bluetooth mesh. 
@@ -90,7 +96,7 @@ UPI-Mesh/
 │   ├── bridge_ingestion_service.py # Decrypt, deduplicate, verify freshness, and settle
 │   ├── demo_service.py             # Seed demo bank accounts and sample transfers
 │   └── templates/dashboard.html    # Interactive simulator and live ledger dashboard
-├── tests/                          # Automated test suite (28 test scenarios)
+├── tests/                          # Automated test suite
 ├── docker-compose.yml              # Multi-container orchestration
 ├── Dockerfile                      # Application container specification
 ├── requirements.txt                # Production dependencies

@@ -4,11 +4,11 @@
 
 **An offline-first payment backend settling UPI-style transactions without internet using hybrid RSA/AES encryption and a simulated Bluetooth mesh**
 
-![Python](https://img.shields.io/badge/Python-Idempotent%20Ledger-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-9%20API%20Routes-009688?style=for-the-badge&logo=fastapi&logoColor=white)
-![SQLite](https://img.shields.io/badge/SQLite-Local%20Store-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-Containerized-2496ED?style=for-the-badge&logo=docker&logoColor=white)
-![Bluetooth Mesh](https://img.shields.io/badge/Bluetooth%20Mesh-Gossip%20Relay-0082FC?style=for-the-badge&logo=bluetooth&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+![Bluetooth Mesh](https://img.shields.io/badge/Bluetooth%20Mesh-0082FC?style=for-the-badge&logo=bluetooth&logoColor=white)
 
 </div>
 
